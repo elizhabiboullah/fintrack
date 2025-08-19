@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Transactions</h2>
+<form method="get" class="toolbar">
+  <input type="date" name="start" value="{{ request.GET.start }}" />
+  <input type="date" name="end" value="{{ request.GET.end }}" />
+  <select name="category">
+    <option value="">All categories</option>
+    {% for c in categories %}
+      <option value="{{ c.id }}" {% if request.GET.category|default:'' == c.id|stringformat:'s' %}selected{% endif %}>{{ c.name }} ({{ c.kind }})</option>
+    {% endfor %}
+  </select>
+  <input class="grow" type="text" name="search" placeholder="Search description" value="{{ request.GET.search }}" />
+  <button type="submit">Filter</button>
+  <a role="button" href="{% url 'transaction_create' %}">+ Add</a>
+</form>
+<table class="table">
+  <thead>
+    <tr><th>Date</th><th>Category</th><th class="right">Amount</th><th>Description</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for t in transactions %}
+      <tr>
+        <td>{{ t.date }}</td>
+        <td>{{ t.category.name }}</td>
+        <td class="right amount {% if t.kind == 'EXPENSE' %}neg{% else %}pos{% endif %}">{% if t.kind == 'EXPENSE' %}-{% endif %}${{ t.amount }}</td>
+        <td>{{ t.description }}</td>
+        <td>
+          <a href="{% url 'transaction_update' t.id %}">Edit</a>
+          <a href="{% url 'transaction_delete' t.id %}">Delete</a>
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="5">No transactions found.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

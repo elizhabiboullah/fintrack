@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Dashboard — {{ month|date:'F Y' }}</h2>
+<div class="grid">
+  <article>
+    <h4>Totals</h4>
+    <p>Income: <strong>${{ totals.income|default:0 }}</strong></p>
+    <p>Expense: <strong>${{ totals.expense|default:0 }}</strong></p>
+    <p>Net: <strong>${{ net|floatformat:2 }}</strong></p>
+  </article>
+  <article>
+    <h4>Budgets</h4>
+    <ul>
+      {% for b in progress %}
+        <li>{{ b.category }} — ${{ b.spent }} / ${{ b.amount }} ({{ b.percent }}%) {% if b.exceeded %}<strong class="chip expense">Exceeded</strong>{% endif %}</li>
+      {% empty %}
+        <li>No budgets set for this month.</li>
+      {% endfor %}
+    </ul>
+  </article>
+</div>
+<article>
+  <h4>By Category</h4>
+  <ul>
+    {% for row in by_category %}
+      <li>{{ row.category__name }} — ${{ row.total }} <span class="chip {% if row.category__kind == 'EXPENSE' %}expense{% endif %}">{{ row.category__kind }}</span></li>
+    {% empty %}
+      <li>No transactions yet.</li>
+    {% endfor %}
+  </ul>
+</article>
+{% endblock %}

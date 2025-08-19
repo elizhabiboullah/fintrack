@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{% if tx %}Edit{% else %}New{% endif %} Transaction</h2>
+<form method="post">{% csrf_token %}
+  <label>Category
+    <select name="category" required>
+      <option value="">Select...</option>
+      {% for c in categories %}
+        <option value="{{ c.id }}" {% if tx and tx.category.id == c.id %}selected{% endif %}>{{ c.name }} ({{ c.kind }})</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Amount
+    <input type="number" step="0.01" name="amount" value="{% if tx %}{{ tx.amount }}{% endif %}" required />
+  </label>
+  <label>Date
+    <input type="date" name="date" value="{% if tx %}{{ tx.date|date:'Y-m-d' }}{% endif %}" required />
+  </label>
+  <label>Description
+    <input type="text" name="description" value="{% if tx %}{{ tx.description }}{% endif %}" />
+  </label>
+  <button type="submit">Save</button>
+  <a role="button" class="secondary" href="{% url 'transactions' %}">Cancel</a>
+</form>
+{% endblock %}

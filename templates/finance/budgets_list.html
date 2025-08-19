@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Budgets</h2>
+<p><a role="button" href="{% url 'budget_create' %}">+ New Budget</a></p>
+<table class="table">
+  <thead><tr><th>Month</th><th>Category</th><th class="right">Amount</th><th></th></tr></thead>
+  <tbody>
+  {% for b in budgets %}
+    <tr>
+      <td>{{ b.month|date:'Y-m' }}</td>
+      <td>{{ b.category.name }}</td>
+      <td class="right">${{ b.amount }}</td>
+      <td><a href="{% url 'budget_update' b.id %}">Edit</a></td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="4">No budgets.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

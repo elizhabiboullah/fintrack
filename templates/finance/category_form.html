@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{% if category %}Edit{% else %}New{% endif %} Category</h2>
+<form method="post">{% csrf_token %}
+  <label>Name
+    <input type="text" name="name" value="{% if category %}{{ category.name }}{% endif %}" required />
+  </label>
+  <label>Kind
+    <select name="kind">
+      <option value="INCOME" {% if category and category.kind == 'INCOME' %}selected{% endif %}>Income</option>
+      <option value="EXPENSE" {% if not category or category.kind == 'EXPENSE' %}selected{% endif %}>Expense</option>
+    </select>
+  </label>
+  <button type="submit">Save</button>
+  <a role="button" class="secondary" href="{% url 'categories' %}">Cancel</a>
+</form>
+{% endblock %}
